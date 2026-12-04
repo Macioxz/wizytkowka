@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPRINTER TRANSPORT — Przewóz osób autokarami</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #ffffff;
+      color: #16181d;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* NAGŁÓWEK */
+    header {
+      border-bottom: 1px solid #e4e6eb;
+      padding: 22px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #16181d;
+      text-decoration: none;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+      color: #5c6270;
+      margin-top: 2px;
+    }
+
+    .header-contact {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.95rem;
+    }
+
+    .header-contact a {
+      color: #16181d;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .header-contact a:hover {
+      color: #8c4a19;
+    }
+
+    .header-cta {
+      border-bottom: 1.5px solid #16181d;
+      padding-bottom: 2px;
+    }
+
+    /* GŁÓWNA SEKCJA (ZDJĘCIE + OPIS) */
+    .hero {
+      padding: 56px 0 64px;
+      border-bottom: 1px solid #e4e6eb;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #e4e6eb;
+    }
+
+    .photo-caption {
+      font-size: 0.82rem;
+      color: #6b7280;
+      margin-top: 10px;
+    }
+
+    .hero-content h1 {
+      font-size: 2rem;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      color: #16181d;
+    }
+
+    .hero-content p {
+      font-size: 1rem;
+      color: #373c47;
+      margin-bottom: 16px;
+    }
+
+    .scope-list {
+      list-style: none;
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid #e4e6eb;
+    }
+
+    .scope-list li {
+      padding: 7px 0;
+      font-size: 0.95rem;
+      color: #262a33;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .scope-list li::before {
+      content: "—";
+      color: #8c4a19;
+      font-weight: 600;
+    }
+
+    /* SEKCJA KONTAKT I WYCENA */
+    .contact-section {
+      padding: 64px 0 72px;
+      background-color: #faf9f6;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.2fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .contact-info h2 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+    }
+
+    .contact-info p {
+      color: #4b515e;
+      font-size: 0.97rem;
+      margin-bottom: 28px;
+    }
+
+    .direct-details {
+      border-top: 1px solid #e2dfd7;
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .detail-item span {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #6e737f;
+      margin-bottom: 3px;
+    }
+
+    .detail-item a,
+    .detail-item strong {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #16181d;
+      text-decoration: none;
+    }
+
+    .detail-item a:hover {
+      text-decoration: underline;
+    }
+
+    /* FORMULARZ */
+    .quote-form {
+      background: #ffffff;
+      border: 1px solid #dedad0;
+      padding: 32px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-row .form-group {
+      margin-bottom: 0;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #262a33;
+      margin-bottom: 6px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: #16181d;
+      background-color: #ffffff;
+      border: 1px solid #c9cdd4;
+      border-radius: 0;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #16181d;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 92px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 13px 20px;
+      background-color: #16181d;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .submit-btn:hover {
+      background-color: #8c4a19;
+    }
+
+    .form-status {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      display: none;
+      padding: 12px 14px;
+      border: 1px solid #c9cdd4;
+      background: #f5f5f3;
+      color: #16181d;
+    }
+
+    /* STOPKA */
+    footer {
+      border-top: 1px solid #e4e6eb;
+      padding: 24px 0;
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* RESPONSYWNOŚĆ */
+    @media (max-width: 840px) {
+      .hero-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .hero {
+        padding: 36px 0 44px;
+      }
+
+      .hero-content h1 {
+        font-size: 1.65rem;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .quote-form {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        SPRINTER TRANSPORT
+        <span>Wynajem autokarów z kierowcą</span>
+      </a>
+      <div class="header-contact">
+        <a href="tel:+48503677164">+48 503 677 164</a>
+        <a href="#wycena" class="header-cta">Zapytaj o termin</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-photo">
+          <img src="autokary.jpg" alt="Dwa autokary turystyczne SPRINTER TRANSPORT" />
+          <p class="photo-caption">Nasze dwa autokary turystyczne — Mercedes-Benz oraz Setra.</p>
+        </div>
+
+        <div class="hero-content">
+          <h1>Przewóz osób na wyjazdy zorganizowane</h1>
+          <p>
+            Obsługujemy wyjazdy grupowe ze Śląska i Zagłębia na terenie całego kraju.
+            Dysponujemy dwoma zadbanymi autokarami turystycznymi, dzięki czemu rozmawiasz
+            bezpośrednio z przewoźnikiem — bez pośredników i ukrytych kosztów.
+          </p>
+          <p>
+            Każdy wyjazd wyceniamy indywidualnie na podstawie trasy, terminu oraz czasu postoju.
+          </p>
+
+          <ul class="scope-list">
+            <li>Wycieczki szkolne, zielone szkoły i kolonie</li>
+            <li>Wyjazdy firmowe, szkolenia i integracje</li>
+            <li>Pielgrzymki oraz wyjazdy okolicznościowe</li>
+            <li>Obsługa gości weselnych i transfery lotniskowe</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="wycena">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <h2>Szybka wycena trasy</h2>
+          <p>
+            Podaj wstępny termin, trasę oraz przybliżoną liczbę osób. Oddzwonimy lub
+            odpiszemy z konkretną kwotą za przejazd.
+          </p>
+
+          <div class="direct-details">
+            <div class="detail-item">
+              <span>Telefon bezpośredni</span>
+              <a href="tel:+48503677164">+48 503 677 164</a>
+            </div>
+            <div class="detail-item">
+              <span>E-mail</span>
+              <a href="mailto:macio.cza@gmail.com">macio.cza@gmail.com</a>
+            </div>
+            <div class="detail-item">
+              <span>Baza wyjazdowa</span>
+              <strong>Sosnowiec i okolice</strong>
+            </div>
+          </div>
+        </div>
+
+        <form class="quote-form" id="quoteForm" action="https://formsubmit.co/macio.cza@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="Nowe zapytanie o wycenę autokaru — SPRINTER TRANSPORT" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_next" id="nextUrl" value="" />
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Imię lub nazwa firmy / szkoły</label>
+              <input type="text" id="name" name="Imie_lub_firma" required placeholder="np. Jan Kowalski" />
+            </div>
+            <div class="form-group">
+              <label for="phone">Telefon kontaktowy</label>
+              <input type="tel" id="phone" name="Telefon" required placeholder="np. 500 123 456" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="date">Data wyjazdu</label>
+              <input type="date" id="date" name="Data_wyjazdu" required />
+            </div>
+            <div class="form-group">
+              <label for="passengers">Liczba pasażerów</label>
+              <input type="number" id="passengers" name="Liczba_osob" min="1" max="110" placeholder="np. 45" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="route">Trasa (skąd — dokąd)</label>
+            <input type="text" id="route" name="Trasa" required placeholder="np. Sosnowiec — Zakopane — Sosnowiec" />
+          </div>
+
+          <div class="form-group">
+            <label for="notes">Dodatkowe informacje (opcjonalnie)</label>
+            <textarea id="notes" name="Uwagi" placeholder="Godzina wyjazdu, powrót tego samego dnia czy wyjazd kilkudniowy..."></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">Wyślij zapytanie o wycenę</button>
+          <div class="form-status" id="formStatus"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>SPRINTER TRANSPORT — Przewóz osób autokarami</span>
+      <span>Sosnowiec, woj. śląskie</span>
+    </div>
+  </footer>
+
+  <script>
+    const baseUrl = window.location.href.split('?')[0].split('#')[0];
+    document.getElementById('nextUrl').value = baseUrl + '?wyslano=1#wycena';
+
+    if (window.location.search.includes('wyslano=1')) {
+      const statusBox = document.getElementById('formStatus');
+      statusBox.textContent = 'Zapytanie zostało wysłane. Skontaktujemy się z Tobą telefonicznie lub mailowo.';
+      statusBox.style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
