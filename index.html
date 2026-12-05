@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
     <title>Sprinter Transport – Komfortowe Przewozy Autokarowe</title>
     <!-- Ikona autokaru w zakładce przeglądarki (Favicon) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2300a896'/%3E%3Cpath d='M16 18h32c3.3 0 6 2.7 6 6v20c0 1.7-1.3 3-3 3h-2v3c0 1.7-1.3 3-3 3s-3-1.3-3-3v-3H21v3c0 1.7-1.3 3-3 3s-3-1.3-3-3v-3h-2c-1.7 0-3-1.3-3-3V24c0-3.3 2.7-6 6-6zm0 6v11h32V24H16zm4 16a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm24 0a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z' fill='%23ffffff'/%3E%3C/svg%3E">
@@ -11,11 +11,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #0f2942;       /* Głęboki granat */
+            --primary: #0f2942;
             --primary-light: #1a3f63;
-            --accent: #00a896;        /* Świeży turkus */
+            --accent: #00a896;
             --accent-hover: #008c7d;
-            --warm: #ff6b4a;          /* Energetyczny koral */
+            --warm: #ff6b4a;
             --bg-light: #f4f7fa;
             --text-dark: #1e293b;
             --text-muted: #64748b;
@@ -29,7 +29,10 @@
             box-sizing: border-box;
         }
 
-        html {
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
             scroll-behavior: smooth;
         }
 
@@ -40,12 +43,17 @@
             line-height: 1.6;
         }
 
+        img, svg {
+            max-width: 100%;
+        }
+
         /* Nawigacja */
         header {
             position: sticky;
             top: 0;
             z-index: 1000;
-            background: rgba(255, 255, 255, 0.95);
+            width: 100%;
+            background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid #e2e8f0;
         }
@@ -53,31 +61,35 @@
         .nav-container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 1rem 1.5rem;
+            padding: 0.85rem 1rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 0.5rem;
         }
 
         .logo {
-            font-size: 1.45rem;
+            font-size: 1.35rem;
             font-weight: 800;
             color: var(--primary);
             text-decoration: none;
             display: flex;
             align-items: center;
-            gap: 0.6rem;
+            gap: 0.5rem;
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .logo-icon {
             background: var(--accent);
             color: var(--white);
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-shrink: 0;
         }
 
         .logo span {
@@ -105,14 +117,16 @@
         .btn-phone {
             background-color: var(--primary);
             color: var(--white);
-            padding: 0.65rem 1.25rem;
+            padding: 0.6rem 1.1rem;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.4rem;
+            white-space: nowrap;
+            flex-shrink: 0;
             transition: background 0.2s;
         }
 
@@ -124,15 +138,16 @@
         .hero {
             background: linear-gradient(135deg, #0f2942 0%, #164268 60%, #008c7d 100%);
             color: var(--white);
-            padding: 5rem 1.5rem;
+            padding: 3.5rem 1rem;
+            width: 100%;
         }
 
         .hero-container {
             max-width: 1200px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 3rem;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+            gap: 2.5rem;
             align-items: center;
         }
 
@@ -140,42 +155,44 @@
             display: inline-block;
             background: rgba(255, 255, 255, 0.15);
             color: #7ef9e8;
-            padding: 0.4rem 1rem;
+            padding: 0.4rem 0.9rem;
             border-radius: 50px;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-weight: 700;
-            margin-bottom: 1.25rem;
+            margin-bottom: 1rem;
             letter-spacing: 0.5px;
         }
 
         .hero h1 {
-            font-size: 3rem;
+            font-size: 2.85rem;
             line-height: 1.15;
             font-weight: 800;
-            margin-bottom: 1.25rem;
+            margin-bottom: 1.15rem;
         }
 
         .hero p {
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             color: #cbd5e1;
-            margin-bottom: 2rem;
+            margin-bottom: 1.75rem;
             max-width: 540px;
         }
 
         .hero-buttons {
             display: flex;
             flex-wrap: wrap;
-            gap: 1rem;
+            gap: 0.85rem;
         }
 
         .btn-primary {
             background-color: var(--warm);
             color: var(--white);
-            padding: 1rem 2rem;
+            padding: 0.95rem 1.75rem;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 0.95rem;
+            text-align: center;
+            white-space: nowrap;
             transition: transform 0.2s, box-shadow 0.2s;
             box-shadow: 0 10px 20px rgba(255, 107, 74, 0.3);
         }
@@ -189,11 +206,13 @@
             background-color: rgba(255, 255, 255, 0.12);
             color: var(--white);
             border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 1rem 1.75rem;
+            padding: 0.95rem 1.5rem;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 0.95rem;
+            text-align: center;
+            white-space: nowrap;
             transition: background 0.2s;
         }
 
@@ -201,57 +220,44 @@
             background-color: rgba(255, 255, 255, 0.2);
         }
 
-        .hero-image-card {
-            background: var(--white);
-            padding: 0.75rem;
-            border-radius: var(--radius);
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
-        }
-
-        .hero-image-card img {
+        /* Zdjęcie bez ramki i podpisu */
+        .hero-image {
             width: 100%;
             height: 360px;
             object-fit: cover;
-            border-radius: 12px;
+            border-radius: var(--radius);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
             display: block;
-        }
-
-        .hero-image-caption {
-            padding: 0.85rem 0.5rem 0.25rem;
-            color: var(--primary);
-            font-weight: 700;
-            font-size: 0.95rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
         }
 
         /* Sekcje ogólne */
         section {
-            padding: 5rem 1.5rem;
+            padding: 4rem 1rem;
+            width: 100%;
         }
 
         .container {
             max-width: 1200px;
             margin: 0 auto;
+            width: 100%;
         }
 
         .section-header {
             text-align: center;
             max-width: 680px;
-            margin: 0 auto 3.5rem;
+            margin: 0 auto 2.75rem;
         }
 
         .section-header h2 {
-            font-size: 2.25rem;
+            font-size: 2.1rem;
             color: var(--primary);
             font-weight: 800;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.65rem;
         }
 
         .section-header p {
             color: var(--text-muted);
-            font-size: 1.05rem;
+            font-size: 1rem;
         }
 
         .bg-light {
@@ -261,13 +267,13 @@
         /* Oferta */
         .offer-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
         }
 
         .offer-card {
             background: var(--white);
-            padding: 2rem;
+            padding: 1.75rem;
             border-radius: var(--radius);
             border: 1px solid #e2e8f0;
             transition: transform 0.2s, box-shadow 0.2s;
@@ -279,66 +285,65 @@
         }
 
         .offer-icon {
-            width: 50px;
-            height: 50px;
+            width: 48px;
+            height: 48px;
             background: #e0f7f4;
             color: var(--accent);
             border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
-            margin-bottom: 1.25rem;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
         }
 
         .offer-card h3 {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             color: var(--primary);
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.45rem;
         }
 
         .offer-card p {
             color: var(--text-muted);
-            font-size: 0.95rem;
+            font-size: 0.93rem;
         }
 
         /* Jak działamy (Organizacja) */
         .steps-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-bottom: 4rem;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
         }
 
         .step-card {
             background: var(--bg-light);
-            padding: 2rem;
+            padding: 1.75rem;
             border-radius: var(--radius);
-            position: relative;
         }
 
         .step-number {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 38px;
-            height: 38px;
+            width: 36px;
+            height: 36px;
             background: var(--accent);
             color: var(--white);
             font-weight: 800;
             border-radius: 50%;
-            margin-bottom: 1rem;
+            margin-bottom: 0.85rem;
         }
 
         .step-card h3 {
             color: var(--primary);
-            font-size: 1.15rem;
-            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            margin-bottom: 0.45rem;
         }
 
         .step-card p {
             color: var(--text-muted);
-            font-size: 0.95rem;
+            font-size: 0.93rem;
         }
 
         /* O flocie */
@@ -346,98 +351,112 @@
             background: linear-gradient(120deg, var(--primary) 0%, #1d4e7a 100%);
             color: var(--white);
             border-radius: var(--radius);
-            padding: 3rem;
+            padding: 2.5rem;
             display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
             gap: 2rem;
             align-items: center;
         }
 
         .fleet-banner h2 {
-            font-size: 2rem;
-            margin-bottom: 1rem;
+            font-size: 1.85rem;
+            margin-bottom: 0.85rem;
+            line-height: 1.25;
         }
 
         .fleet-banner p {
             color: #cbd5e1;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.35rem;
+            font-size: 0.98rem;
         }
 
         .fleet-highlights {
             display: flex;
-            gap: 1rem;
+            gap: 0.75rem;
             flex-wrap: wrap;
         }
 
         .highlight-item {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 0.7rem 1.15rem;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 0.6rem 1rem;
             border-radius: 10px;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
         }
 
         /* Formularz wyceny */
         .quote-wrapper {
             display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
-            gap: 3rem;
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+            gap: 2.5rem;
             background: var(--white);
             border-radius: var(--radius);
-            padding: 3rem;
+            padding: 2.5rem;
             box-shadow: 0 20px 40px rgba(15, 41, 66, 0.08);
             border: 1px solid #e2e8f0;
         }
 
         .quote-info h2 {
-            font-size: 2rem;
+            font-size: 1.85rem;
             color: var(--primary);
-            margin-bottom: 1rem;
+            margin-bottom: 0.75rem;
         }
 
         .quote-info p {
             color: var(--text-muted);
-            margin-bottom: 2rem;
+            margin-bottom: 1.75rem;
+            font-size: 0.98rem;
         }
 
         .contact-methods {
             display: flex;
             flex-direction: column;
-            gap: 1.25rem;
+            gap: 1rem;
         }
 
         .contact-item {
             display: flex;
             align-items: center;
-            gap: 1rem;
-            padding: 1rem;
+            gap: 0.85rem;
+            padding: 0.9rem;
             background: var(--bg-light);
             border-radius: 12px;
+            min-width: 0;
+        }
+
+        .contact-item div {
+            min-width: 0;
         }
 
         .contact-item strong {
             display: block;
             color: var(--primary);
-            font-size: 0.9rem;
+            font-size: 0.85rem;
         }
 
         .contact-item a {
             color: var(--accent);
             font-weight: 700;
             text-decoration: none;
-            font-size: 1.05rem;
+            font-size: 0.98rem;
+            word-break: break-word;
+        }
+
+        .contact-item a.smart-call {
+            white-space: nowrap;
         }
 
         .form-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.25rem;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 1rem;
         }
 
         .form-group {
             display: flex;
             flex-direction: column;
-            gap: 0.4rem;
+            gap: 0.35rem;
+            min-width: 0;
         }
 
         .form-group.full {
@@ -445,17 +464,20 @@
         }
 
         label {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 600;
             color: var(--primary);
         }
 
         input, select, textarea {
-            padding: 0.85rem 1rem;
+            width: 100%;
+            max-width: 100%;
+            padding: 0.8rem 0.95rem;
             border: 1px solid #cbd5e1;
             border-radius: 10px;
             font-family: inherit;
-            font-size: 0.95rem;
+            font-size: 1rem;
+            background-color: var(--white);
             transition: border-color 0.2s;
         }
 
@@ -471,7 +493,7 @@
             border: none;
             padding: 1rem;
             border-radius: 10px;
-            font-size: 1.05rem;
+            font-size: 1rem;
             font-weight: 700;
             cursor: pointer;
             transition: background 0.2s;
@@ -485,7 +507,8 @@
         footer {
             background-color: var(--primary);
             color: #cbd5e1;
-            padding: 3rem 1.5rem 2rem;
+            padding: 2.5rem 1rem 2rem;
+            width: 100%;
         }
 
         .footer-container {
@@ -495,15 +518,15 @@
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 2rem;
-            padding-bottom: 2rem;
+            gap: 1.5rem;
+            padding-bottom: 1.75rem;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .footer-brand h3 {
             color: var(--white);
-            font-size: 1.4rem;
-            margin-bottom: 0.35rem;
+            font-size: 1.35rem;
+            margin-bottom: 0.25rem;
         }
 
         .fb-link {
@@ -512,11 +535,11 @@
             gap: 0.6rem;
             background: #1877f2;
             color: var(--white);
-            padding: 0.7rem 1.4rem;
+            padding: 0.7rem 1.25rem;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             transition: opacity 0.2s;
         }
 
@@ -526,10 +549,11 @@
 
         .footer-bottom {
             max-width: 1200px;
-            margin: 1.5rem auto 0;
+            margin: 1.25rem auto 0;
             text-align: center;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: #94a3b8;
+            line-height: 1.5;
         }
 
         @media (min-width: 769px) {
@@ -538,18 +562,73 @@
             }
         }
 
+        /* Dopasowanie na tablety i telefony */
         @media (max-width: 900px) {
             .hero-container, .fleet-banner, .quote-wrapper {
-                grid-template-columns: 1fr;
-            }
-            .hero h1 {
-                font-size: 2.3rem;
+                grid-template-columns: minmax(0, 1fr);
             }
             .nav-links {
                 display: none;
             }
             .form-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container {
+                padding: 0.75rem 0.75rem;
+            }
+            .logo {
+                font-size: 1.12rem;
+                gap: 0.4rem;
+            }
+            .logo-icon {
+                width: 28px;
+                height: 28px;
+            }
+            .logo-icon svg {
+                width: 17px;
+                height: 17px;
+            }
+            .btn-phone {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.82rem;
+            }
+            .hero {
+                padding: 2.5rem 1rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            .hero-buttons a {
+                width: 100%;
+            }
+            .hero-image {
+                height: 240px;
+            }
+            .section-header h2 {
+                font-size: 1.7rem;
+            }
+            .fleet-banner {
+                padding: 1.75rem 1.25rem;
+            }
+            .fleet-banner h2 {
+                font-size: 1.5rem;
+            }
+            .quote-wrapper {
+                padding: 1.5rem 1.15rem;
+                gap: 2rem;
+            }
+            .quote-info h2 {
+                font-size: 1.6rem;
             }
         }
     </style>
@@ -560,7 +639,7 @@
     <header>
         <div class="nav-container">
             <a href="#" class="logo">
-                
+            
                 Sprinter<span>Transport</span>
             </a>
             <ul class="nav-links">
@@ -569,11 +648,9 @@
                 <li><a href="#flota">Autokary</a></li>
                 <li><a href="#wycena">Sprawdź koszt</a></li>
             </ul>
-            <div>
-                <a href="tel:+48503677164" class="btn-phone smart-call">
-                    📞 503 677 164
-                </a>
-            </div>
+            <a href="tel:+48503677164" class="btn-phone smart-call">
+                📞 503&nbsp;677&nbsp;164
+            </a>
         </div>
     </header>
 
@@ -586,15 +663,11 @@
                 <p>Zapewniamy profesjonalny transport autokarowy dla grup zorganizowanych, firm oraz gości weselnych. Punktualność, zadbane autokary i szybka wycena bez zbędnych formalności.</p>
                 <div class="hero-buttons">
                     <a href="#wycena" class="btn-primary">Sprawdź koszt przejazdu</a>
-                    <a href="tel:+48503677164" class="btn-secondary smart-call">Zadzwoń: 503 677 164</a>
+                    <a href="tel:+48503677164" class="btn-secondary smart-call">Zadzwoń: 503&nbsp;677&nbsp;164</a>
                 </div>
             </div>
-            <div class="hero-image-card">
-                <img src="autokary.jpg" alt="Autokary Sprinter Transport">
-                <div class="hero-image-caption">
-                    <span>Flota Sprinter Transport</span>
-                    <span style="color: var(--accent);">2 komfortowe autokary</span>
-                </div>
+            <div>
+                <img src="autokary.jpg" alt="Autokary Sprinter Transport" class="hero-image">
             </div>
         </div>
     </section>
@@ -669,7 +742,7 @@
                     </div>
                 </div>
                 <div style="text-align: center;">
-                    <a href="#wycena" class="btn-primary" style="display: inline-block;">Zapytaj o dostępność terminu</a>
+                    <a href="#wycena" class="btn-primary" style="display: inline-block; width: 100%; max-width: 300px;">Zapytaj o dostępność</a>
                 </div>
             </div>
         </div>
@@ -685,21 +758,21 @@
                     
                     <div class="contact-methods">
                         <div class="contact-item">
-                            <span style="font-size: 1.5rem;">📞</span>
+                            <span style="font-size: 1.4rem;">📞</span>
                             <div>
                                 <strong>Telefon kontaktowy</strong>
-                                <a href="tel:+48503677164" class="smart-call">503 677 164</a>
+                                <a href="tel:+48503677164" class="smart-call">503&nbsp;677&nbsp;164</a>
                             </div>
                         </div>
                         <div class="contact-item">
-                            <span style="font-size: 1.5rem;">✉️</span>
+                            <span style="font-size: 1.4rem;">✉️</span>
                             <div>
                                 <strong>Adres e-mail</strong>
                                 <a href="mailto:maciej.czachura05@gmail.com">maciej.czachura05@gmail.com</a>
                             </div>
                         </div>
                         <div class="contact-item">
-                            <span style="font-size: 1.5rem;">📘</span>
+                            <span style="font-size: 1.4rem;">📘</span>
                             <div>
                                 <strong>Znajdź nas na Facebooku</strong>
                                 <a href="https://www.facebook.com" target="_blank" rel="noopener">Sprinter Transport na Facebooku →</a>
@@ -785,7 +858,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            &copy; 2026 Sprinter Transport. Wszelkie prawa zastrzeżone. | Tel: 503 677 164 | E-mail: maciej.czachura05@gmail.com
+            &copy; 2026 Sprinter Transport. Wszelkie prawa zastrzeżone. | Tel: 503&nbsp;677&nbsp;164 | E-mail: maciej.czachura05@gmail.com
         </div>
     </footer>
 
