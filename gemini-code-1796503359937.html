@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprinter Transport – Komfortowe Przewozy Autokarowe</title>
+    <!-- Ikona autokaru w zakładce przeglądarki (Favicon) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2300a896'/%3E%3Cpath d='M16 18h32c3.3 0 6 2.7 6 6v20c0 1.7-1.3 3-3 3h-2v3c0 1.7-1.3 3-3 3s-3-1.3-3-3v-3H21v3c0 1.7-1.3 3-3 3s-3-1.3-3-3v-3h-2c-1.7 0-3-1.3-3-3V24c0-3.3 2.7-6 6-6zm0 6v11h32V24H16zm4 16a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm24 0a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z' fill='%23ffffff'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f2942;       /* Głęboki granat */
+            --primary-light: #1a3f63;
+            --accent: #00a896;        /* Świeży turkus */
+            --accent-hover: #008c7d;
+            --warm: #ff6b4a;          /* Energetyczny koral */
+            --bg-light: #f4f7fa;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --white: #ffffff;
+            --radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        /* Nawigacja */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .logo-icon {
+            background: var(--accent);
+            color: var(--white);
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .btn-phone {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 0.65rem 1.25rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: background 0.2s;
+        }
+
+        .btn-phone:hover {
+            background-color: var(--primary-light);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0f2942 0%, #164268 60%, #008c7d 100%);
+            color: var(--white);
+            padding: 5rem 1.5rem;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            color: #7ef9e8;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            letter-spacing: 0.5px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            line-height: 1.15;
+            font-weight: 800;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+            max-width: 540px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--warm);
+            color: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 10px 20px rgba(255, 107, 74, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 24px rgba(255, 107, 74, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.12);
+            color: var(--white);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 1rem 1.75rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: background 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-image-card {
+            background: var(--white);
+            padding: 0.75rem;
+            border-radius: var(--radius);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-image-card img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            border-radius: 12px;
+            display: block;
+        }
+
+        .hero-image-caption {
+            padding: 0.85rem 0.5rem 0.25rem;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Sekcje ogólne */
+        section {
+            padding: 5rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 3.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.25rem;
+            color: var(--primary);
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .bg-light {
+            background-color: var(--bg-light);
+        }
+
+        /* Oferta */
+        .offer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .offer-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: var(--radius);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(15, 41, 66, 0.08);
+        }
+
+        .offer-icon {
+            width: 50px;
+            height: 50px;
+            background: #e0f7f4;
+            color: var(--accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .offer-card h3 {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .offer-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Jak działamy (Organizacja) */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .step-card {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: var(--radius);
+            position: relative;
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background: var(--accent);
+            color: var(--white);
+            font-weight: 800;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+        }
+
+        .step-card h3 {
+            color: var(--primary);
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* O flocie */
+        .fleet-banner {
+            background: linear-gradient(120deg, var(--primary) 0%, #1d4e7a 100%);
+            color: var(--white);
+            border-radius: var(--radius);
+            padding: 3rem;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .fleet-banner h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .fleet-banner p {
+            color: #cbd5e1;
+            margin-bottom: 1.5rem;
+        }
+
+        .fleet-highlights {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .highlight-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.7rem 1.15rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Formularz wyceny */
+        .quote-wrapper {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 3rem;
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(15, 41, 66, 0.08);
+            border: 1px solid #e2e8f0;
+        }
+
+        .quote-info h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .quote-info p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-light);
+            border-radius: 12px;
+        }
+
+        .contact-item strong {
+            display: block;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .contact-item a {
+            color: var(--accent);
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 1.05rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        input, select, textarea {
+            padding: 0.85rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .btn-submit {
+            grid-column: 1 / -1;
+            background-color: var(--accent);
+            color: var(--white);
+            border: none;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* Stopka */
+        footer {
+            background-color: var(--primary);
+            color: #cbd5e1;
+            padding: 3rem 1.5rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-brand h3 {
+            color: var(--white);
+            font-size: 1.4rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .fb-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: #1877f2;
+            color: var(--white);
+            padding: 0.7rem 1.4rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: opacity 0.2s;
+        }
+
+        .fb-link:hover {
+            opacity: 0.9;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 1.5rem auto 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        @media (min-width: 769px) {
+            .smart-call {
+                cursor: default;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .hero-container, .fleet-banner, .quote-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            .nav-links {
+                display: none;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nawigacja -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                
+                Sprinter<span>Transport</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#oferta">Oferta</a></li>
+                <li><a href="#wspolpraca">Jak zamówić</a></li>
+                <li><a href="#flota">Autokary</a></li>
+                <li><a href="#wycena">Sprawdź koszt</a></li>
+            </ul>
+            <div>
+                <a href="tel:+48503677164" class="btn-phone smart-call">
+                    📞 503 677 164
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sekcja główna -->
+    <section class="hero">
+        <div class="hero-container">
+            <div>
+                <span class="badge">PRZEWOZY AUTOKAROWE W KRAJU</span>
+                <h1>Podróżuj wygodnie i zawsze na czas.</h1>
+                <p>Zapewniamy profesjonalny transport autokarowy dla grup zorganizowanych, firm oraz gości weselnych. Punktualność, zadbane autokary i szybka wycena bez zbędnych formalności.</p>
+                <div class="hero-buttons">
+                    <a href="#wycena" class="btn-primary">Sprawdź koszt przejazdu</a>
+                    <a href="tel:+48503677164" class="btn-secondary smart-call">Zadzwoń: 503 677 164</a>
+                </div>
+            </div>
+            <div class="hero-image-card">
+                <img src="autokary.jpg" alt="Autokary Sprinter Transport">
+                <div class="hero-image-caption">
+                    <span>Flota Sprinter Transport</span>
+                    <span style="color: var(--accent);">2 komfortowe autokary</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Oferta -->
+    <section id="oferta" class="bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Czym się zajmujemy?</h2>
+                <p>Realizujemy przewozy krajowe dopasowane do potrzeb Twojej grupy. Stawiamy na komfortową jazdę, bezpieczeństwo i doświadczonych kierowców.</p>
+            </div>
+
+            <div class="offer-grid">
+                <div class="offer-card">
+                    <div class="offer-icon">💒</div>
+                    <h3>Przejazdy na wesela</h3>
+                    <p>Sprawny i bezpieczny dowóz gości na uroczystość zaślubin oraz na salę weselną, aby każdy dotarł na czas.</p>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-icon">🗺️</div>
+                    <h3>Wycieczki krajowe</h3>
+                    <p>Jednodniowe i kilkudniowe wyjazdy turystyczne po najciekawszych zakątkach Polski dla grup i stowarzyszeń.</p>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-icon">💼</div>
+                    <h3>Wyjazdy firmowe i szkolenia</h3>
+                    <p>Transport pracowników na konferencje, integracje, targi branżowe oraz codzienne przewozy pracownicze.</p>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-icon">⛪</div>
+                    <h3>Pielgrzymki i wydarzenia</h3>
+                    <p>Przejazdy na uroczystości religijne, koncerty, zawody sportowe oraz inne wydarzenia okolicznościowe.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organizacja i Flota -->
+    <section id="wspolpraca">
+        <div class="container">
+            <div class="section-header">
+                <h2>Prosta organizacja w 3 krokach</h2>
+                <p>Szanujemy Twój czas. Rezerwacja autokaru przebiega u nas sprawnie i bez ukrytych kosztów.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Wysyłasz zapytanie</h3>
+                    <p>Wypełniasz formularz poniżej lub dzwonisz, podając termin, miejsce wyjazdu, cel oraz szacowaną liczbę pasażerów.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Otrzymujesz konkretną wycenę</h3>
+                    <p>Wracamy z jasną kalkulacją dopasowaną do trasy i rezerwujemy dla Ciebie wybrany termin w kalendarzu.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Wsiadasz i jedziesz</h3>
+                    <p>Autokar podstawia się punktualnie we wskazanym miejscu, a nasz kierowca dba o bezpieczną i spokojną podróż.</p>
+                </div>
+            </div>
+
+            <div id="flota" class="fleet-banner">
+                <div>
+                    <h2>Dwa zadbane autokary do Twojej dyspozycji</h2>
+                    <p>Dysponujemy dwoma nowoczesnymi autokarami regularnie serwisowanymi i przygotowanymi do każdej trasy. Dbamy o czystość wnętrza, sprawną klimatyzację oraz pełen komfort pasażerów od pierwszego do ostatniego kilometra.</p>
+                    <div class="fleet-highlights">
+                        <div class="highlight-item">✓ Klimatyzacja i ogrzewanie</div>
+                        <div class="highlight-item">✓ Wygodne fotele</div>
+                        <div class="highlight-item">✓ Doświadczeni kierowcy</div>
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <a href="#wycena" class="btn-primary" style="display: inline-block;">Zapytaj o dostępność terminu</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formularz wyceny -->
+    <section id="wycena" class="bg-light">
+        <div class="container">
+            <div class="quote-wrapper">
+                <div class="quote-info">
+                    <h2>Sprawdź koszt przejazdu</h2>
+                    <p>Wypełnij krótki formularz, podając trasę oraz termin. Wycena trafi prosto na naszą skrzynkę, a my szybko wrócimy z konkretną ofertą.</p>
+                    
+                    <div class="contact-methods">
+                        <div class="contact-item">
+                            <span style="font-size: 1.5rem;">📞</span>
+                            <div>
+                                <strong>Telefon kontaktowy</strong>
+                                <a href="tel:+48503677164" class="smart-call">503 677 164</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span style="font-size: 1.5rem;">✉️</span>
+                            <div>
+                                <strong>Adres e-mail</strong>
+                                <a href="mailto:maciej.czachura05@gmail.com">maciej.czachura05@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <span style="font-size: 1.5rem;">📘</span>
+                            <div>
+                                <strong>Znajdź nas na Facebooku</strong>
+                                <a href="https://www.facebook.com" target="_blank" rel="noopener">Sprinter Transport na Facebooku →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form action="https://formsubmit.co/maciej.czachura05@gmail.com" method="POST" class="form-grid">
+                    <input type="hidden" name="_subject" value="Nowe zapytanie o wycenę – Sprinter Transport">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_template" value="table">
+
+                    <div class="form-group">
+                        <label for="name">Imię i nazwisko / Firma *</label>
+                        <input type="text" id="name" name="Imię i nazwisko" required placeholder="Jan Kowalski">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Numer telefonu *</label>
+                        <input type="tel" id="phone" name="Telefon" required placeholder="np. 500 600 700">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Twój adres e-mail *</label>
+                        <input type="email" id="email" name="Email" required placeholder="jan@przyklad.pl">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Planowana data wyjazdu *</label>
+                        <input type="date" id="date" name="Data wyjazdu" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="route-from">Miejsce wyjazdu *</label>
+                        <input type="text" id="route-from" name="Miejsce wyjazdu" required placeholder="np. Katowice">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="route-to">Miejsce docelowe *</label>
+                        <input type="text" id="route-to" name="Miejsce docelowe" required placeholder="np. Zakopane">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="passengers">Szacowana liczba osób</label>
+                        <input type="number" id="passengers" name="Liczba osób" min="1" placeholder="np. 45">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="trip-type">Rodzaj przejazdu</label>
+                        <select id="trip-type" name="Rodzaj przejazdu">
+                            <option value="Dowóz na wesele">Dowóz na wesele</option>
+                            <option value="Wycieczka krajowa">Wycieczka krajowa</option>
+                            <option value="Wyjazd firmowy / pracowniczy">Wyjazd firmowy / pracowniczy</option>
+                            <option value="Pielgrzymka / wydarzenie">Pielgrzymka / wydarzenie</option>
+                            <option value="Inny przejazd krajowy">Inny przejazd krajowy</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="details">Dodatkowe informacje (godziny, powrót itp.)</label>
+                        <textarea id="details" name="Dodatkowe informacje" rows="3" placeholder="Opisz krótko plan przejazdu..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Wyślij zapytanie o wycenę</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stopka -->
+    <footer id="kontakt">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>Sprinter Transport</h3>
+                <p>Profesjonalne przewozy autokarowe na terenie kraju.</p>
+            </div>
+            <div>
+                <a href="https://www.facebook.com" target="_blank" rel="noopener" class="fb-link">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                    Odwiedź nasz profil na Facebooku
+                </a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Sprinter Transport. Wszelkie prawa zastrzeżone. | Tel: 503 677 164 | E-mail: maciej.czachura05@gmail.com
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.smart-call').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+                if (!isMobile) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
