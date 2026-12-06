@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
     <title>Sprinter Transport – Komfortowe Przewozy Autokarowe</title>
-    <!-- Ikona autokaru w zakładce przeglądarki (Favicon) -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2300a896'/%3E%3Cpath d='M16 18h32c3.3 0 6 2.7 6 6v20c0 1.7-1.3 3-3 3h-2v3c0 1.7-1.3 3-3 3s-3-1.3-3-3v-3H21v3c0 1.7-1.3 3-3 3s-3-1.3-3-3v-3h-2c-1.7 0-3-1.3-3-3V24c0-3.3 2.7-6 6-6zm0 6v11h32V24H16zm4 16a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zm24 0a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z' fill='%23ffffff'/%3E%3C/svg%3E">
+    <!-- Twoje logo w zakładce przeglądarki (Favicon) -->
+    <link rel="icon" type="image/jpeg" href="logonew.jpg">
+    <link rel="apple-touch-icon" href="logonew.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -78,17 +79,15 @@
             gap: 0.5rem;
             white-space: nowrap;
             flex-shrink: 0;
+            line-height: 1;
         }
 
-        .logo-icon {
-            background: var(--accent);
-            color: var(--white);
-            width: 34px;
-            height: 34px;
-            border-radius: 9px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        /* Logo dopasowane dokładnie do wysokości tekstu */
+        .logo-img {
+            height: 1.35em;
+            width: auto;
+            object-fit: contain;
+            border-radius: 5px;
             flex-shrink: 0;
         }
 
@@ -98,7 +97,7 @@
 
         .nav-links {
             display: flex;
-            gap: 2rem;
+            gap: 1.75rem;
             list-style: none;
         }
 
@@ -383,6 +382,35 @@
             font-size: 0.88rem;
         }
 
+        /* Sekcja Aktualności z Facebooka */
+        .fb-feed-box {
+            max-width: 540px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 1.25rem;
+            border-radius: var(--radius);
+            box-shadow: 0 15px 35px rgba(15, 41, 66, 0.08);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .fb-iframe-wrapper {
+            width: 100%;
+            max-width: 500px;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .fb-iframe-wrapper iframe {
+            width: 100%;
+            border: none;
+            overflow: hidden;
+            display: block;
+        }
+
         /* Formularz wyceny */
         .quote-wrapper {
             display: grid;
@@ -507,7 +535,6 @@
             cursor: not-allowed;
         }
 
-        /* Komunikaty statusu formularza */
         .form-status {
             grid-column: 1 / -1;
             padding: 1rem;
@@ -611,14 +638,6 @@
                 font-size: 1.12rem;
                 gap: 0.4rem;
             }
-            .logo-icon {
-                width: 28px;
-                height: 28px;
-            }
-            .logo-icon svg {
-                width: 17px;
-                height: 17px;
-            }
             .btn-phone {
                 padding: 0.5rem 0.8rem;
                 font-size: 0.82rem;
@@ -658,6 +677,9 @@
             .quote-info h2 {
                 font-size: 1.6rem;
             }
+            .fb-feed-box {
+                padding: 0.75rem;
+            }
         }
     </style>
 </head>
@@ -667,12 +689,13 @@
     <header>
         <div class="nav-container">
             <a href="#" class="logo">
+                <img src="logonew.jpg" alt="Logo Sprinter Transport" class="logo-img">
                 Sprinter<span>Transport</span>
             </a>
             <ul class="nav-links">
                 <li><a href="#oferta">Oferta</a></li>
                 <li><a href="#wspolpraca">Jak zamówić</a></li>
-                <li><a href="#flota">Autokary</a></li>
+                <li><a href="#aktualnosci">Aktualności</a></li>
                 <li><a href="#wycena">Sprawdź koszt</a></li>
             </ul>
             <a href="tel:+48503677164" class="btn-phone smart-call">
@@ -775,8 +798,38 @@
         </div>
     </section>
 
+    <!-- Aktualności z Facebooka -->
+    <section id="aktualnosci" class="bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Aktualności z naszych tras</h2>
+                <p>Zobacz nasze najnowsze wyjazdy, zdjęcia autokarów i bieżące informacje prosto z naszego profilu na Facebooku.</p>
+            </div>
+
+            <div class="fb-feed-box">
+                <div class="fb-iframe-wrapper">
+                    <!-- PODMIEŃ PONIŻEJ ADRES URL SWOJEGO FANPAGE'A W MIEJSCU https%3A%2F%2Fwww.facebook.com%2Ffacebook -->
+                    <iframe 
+                        src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Ffacebook&tabs=timeline&width=500&height=520&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false" 
+                        width="500" 
+                        height="520" 
+                        scrolling="no" 
+                        frameborder="0" 
+                        allowfullscreen="true" 
+                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+                    </iframe>
+                </div>
+                <div style="margin-top: 1.25rem; text-align: center;">
+                    <a href="https://www.facebook.com" target="_blank" rel="noopener" class="fb-link">
+                        Zobacz pełny profil na Facebooku →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Formularz wyceny -->
-    <section id="wycena" class="bg-light">
+    <section id="wycena">
         <div class="container">
             <div class="quote-wrapper">
                 <div class="quote-info">
@@ -902,7 +955,7 @@
             });
         });
 
-        // Ustawienie pola _next na bieżący adres strony (jako zabezpieczenie)
+        // Ustawienie pola _next na bieżący adres strony
         const nextInput = document.getElementById('next-url');
         if (nextInput) {
             nextInput.value = window.location.href.split('#')[0] + '#wycena';
@@ -941,7 +994,6 @@
                 }
             })
             .catch(() => {
-                // Jeśli przeglądarka blokuje AJAX (np. przy otwarciu z dysku), wysyła klasycznie z użyciem _next
                 quoteForm.submit();
             })
             .finally(() => {
