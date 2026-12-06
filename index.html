@@ -382,32 +382,63 @@
             font-size: 0.88rem;
         }
 
-        /* Sekcja Aktualności z Facebooka */
+        /* Sekcja Aktualności z Facebooka – dopasowana do 80% wysokości ekranu */
+        #aktualnosci {
+            min-height: 80vh;
+            max-height: 80vh;
+            padding: 2.25rem 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        #aktualnosci .section-header {
+            margin: 0 auto 1.25rem;
+        }
+
+        #aktualnosci .section-header h2 {
+            font-size: 1.85rem;
+            margin-bottom: 0.35rem;
+        }
+
+        #aktualnosci .section-header p {
+            font-size: 0.95rem;
+        }
+
         .fb-feed-box {
-            max-width: 540px;
+            width: 100%;
+            max-width: 520px;
             margin: 0 auto;
             background: var(--white);
-            padding: 1.25rem;
+            padding: 1rem;
             border-radius: var(--radius);
             box-shadow: 0 15px 35px rgba(15, 41, 66, 0.08);
             border: 1px solid #e2e8f0;
             display: flex;
             flex-direction: column;
             align-items: center;
-            overflow: hidden;
+            flex: 1;
+            min-height: 0;
         }
 
         .fb-iframe-wrapper {
             width: 100%;
             max-width: 500px;
+            flex: 1;
+            min-height: 220px;
             overflow: hidden;
             border-radius: 10px;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .fb-iframe-wrapper iframe {
             width: 100%;
+            height: 100%;
             border: none;
-            overflow: hidden;
             display: block;
         }
 
@@ -800,27 +831,22 @@
 
     <!-- Aktualności z Facebooka -->
     <section id="aktualnosci" class="bg-light">
-        <div class="container">
+        <div class="container" style="height: 100%; display: flex; flex-direction: column;">
             <div class="section-header">
                 <h2>Aktualności z naszych tras</h2>
-                <p>Zobacz nasze najnowsze wyjazdy, zdjęcia autokarów i bieżące informacje prosto z naszego profilu na Facebooku.</p>
+                <p>Zobacz nasze najnowsze wyjazdy i zdjęcia prosto z naszego profilu na Facebooku.</p>
             </div>
 
             <div class="fb-feed-box">
-                <div class="fb-iframe-wrapper">
-                   
-                    <iframe 
-                        src="https://www.facebook.com/profile.php?id=100065191132883&locale=pl_PL" 
-                        width="500" 
-                        height="520" 
-                        scrolling="no" 
-                        frameborder="0" 
-                        allowfullscreen="true" 
-                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
-                    </iframe>
+                
+                <div class="fb-iframe-wrapper" id="fb-container" data-fb-url="https://www.facebook.com/profile.php?id=100065191132883">
+                    <div style="text-align: center; padding: 1.5rem; color: var(--text-muted);">
+                        <p style="font-weight: 700; color: var(--primary); margin-bottom: 0.4rem;">Śledź nasze trasy na bieżąco!</p>
+                        <p style="font-size: 0.9rem;">Najnowsze zdjęcia z wyjazdów i wolne terminy publikujemy regularnie na naszym Facebooku.</p>
+                    </div>
                 </div>
-                <div style="margin-top: 1.25rem; text-align: center;">
-                    <a href="https://www.facebook.com/profile.php?id=100065191132883&locale=pl_PL" target="_blank" rel="noopener" class="fb-link">
+                <div style="margin-top: 0.85rem; text-align: center; flex-shrink: 0;">
+                    <a href="https://www.facebook.com/TWOJA_NAZWA" target="_blank" rel="noopener" class="fb-link">
                         Zobacz pełny profil na Facebooku →
                     </a>
                 </div>
@@ -855,7 +881,7 @@
                             <span style="font-size: 1.4rem;">📘</span>
                             <div>
                                 <strong>Znajdź nas na Facebooku</strong>
-                                <a href="https://www.facebook.com/profile.php?id=100065191132883&locale=pl_PL" target="_blank" rel="noopener">Sprinter Transport na Facebooku →</a>
+                                <a href="https://www.facebook.com/profile.php?id=100065191132883" target="_blank" rel="noopener">Sprinter Transport na Facebooku →</a>
                             </div>
                         </div>
                     </div>
@@ -1001,6 +1027,16 @@
                 submitBtn.textContent = 'Wyślij zapytanie o wycenę';
             });
         });
+        // Automatyczne ładowanie wtyczki FB tylko wtedy, gdy podano prawdziwy link do Fanpage'a
+        const fbContainer = document.getElementById('fb-container');
+        if (fbContainer) {
+            const fbUrl = fbContainer.getAttribute('data-fb-url');
+            if (fbUrl && !fbUrl.includes('https://www.facebook.com/profile.php?id=100065191132883')) {
+                const encodedUrl = encodeURIComponent(fbUrl);
+                const boxHeight = Math.max(240, fbContainer.clientHeight);
+                fbContainer.innerHTML = `<iframe src="https://www.facebook.com/plugins/page.php?href=${encodedUrl}&tabs=timeline&width=500&height=${boxHeight}&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false" width="500" height="${boxHeight}" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>`;
+            }
+        }
     </script>
 
 </body>
