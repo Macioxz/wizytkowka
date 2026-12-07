@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>O nas, Kierowcy i Szczegóły Oferty – Sprinter Transport | Sosnowiec, Śląsk</title>
+    <meta name="description" content="Poznaj firmę Sprinter Transport – doświadczeni kierowcy, regularnie serwisowane autokary i kompleksowa obsługa przewozów na wesela, dla firm, klubów sportowych oraz biur podróży.">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://sprintertransport.pl/o-nas-i-flota.html">
+
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0f2942;
+            --primary-light: #1a3f63;
+            --accent: #00a896;
+            --accent-hover: #008c7d;
+            --warm: #ff6b4a;
+            --bg-light: #f4f7fa;
+            --text-dark: #1e293b;
+            --text-muted: #475569;
+            --white: #ffffff;
+            --radius: 12px;
+            --btn-radius: 8px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { width: 100%; overflow-x: hidden; scroll-behavior: smooth; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text-dark); background: var(--white); line-height: 1.65; }
+
+        /* Nawigacja */
+        header {
+            position: sticky; top: 0; z-index: 1000; width: 100%;
+            background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px);
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .nav-container {
+            max-width: 1200px; margin: 0 auto; padding: 0.85rem 1rem;
+            display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+        }
+        .logo {
+            font-size: 1.35rem; font-weight: 800; color: var(--primary); text-decoration: none;
+            display: flex; align-items: center; gap: 0.5rem; line-height: 1;
+        }
+        .logo-img { height: 1.85em; width: 1.85em; object-fit: contain; border-radius: 50%; }
+        .logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 1.6rem; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; font-size: 0.95rem; }
+        .nav-links a:hover { color: var(--accent); }
+        .btn-phone {
+            background: var(--primary); color: var(--white); padding: 0.6rem 1.05rem;
+            border-radius: var(--btn-radius); text-decoration: none; font-weight: 700; font-size: 0.9rem;
+            display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap;
+        }
+
+        /* Nagłówek podstrony */
+        .page-hero {
+            background: linear-gradient(135deg, #0f2942 0%, #1a3f63 100%);
+            color: var(--white); padding: 3.5rem 1rem; text-align: center;
+        }
+        .page-hero h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 0.75rem; }
+        .page-hero p { max-width: 680px; margin: 0 auto; color: #cbd5e1; font-size: 1.05rem; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 3.5rem 1rem; }
+
+        /* Sekcja o kierowcach i bezpieczeństwie (styl ekspercki) */
+        .drivers-box {
+            display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+            gap: 2.5rem; align-items: center; background: var(--bg-light);
+            padding: 2.5rem; border-radius: var(--radius); border: 1px solid #e2e8f0;
+            margin-bottom: 3.5rem;
+        }
+        .drivers-box h2 { font-size: 2rem; color: var(--primary); margin-bottom: 0.35rem; }
+        .drivers-subtitle { color: var(--accent); font-weight: 700; font-size: 1.15rem; margin-bottom: 1.15rem; }
+        .drivers-box p { color: var(--text-muted); margin-bottom: 1rem; font-size: 0.98rem; }
+        .drivers-img { width: 100%; height: 320px; object-fit: cover; border-radius: var(--radius); }
+
+        /* Szczegółowe karty usług */
+        .detail-section {
+            padding: 2rem; border: 1px solid #e2e8f0; border-radius: var(--radius);
+            margin-bottom: 1.75rem; background: var(--white);
+            scroll-margin-top: 90px;
+        }
+        .detail-header { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1rem; }
+        .detail-icon {
+            width: 44px; height: 44px; background: #e0f7f4; color: var(--accent);
+            border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.35rem;
+        }
+        .detail-section h3 { font-size: 1.45rem; color: var(--primary); }
+        .detail-section p { color: var(--text-muted); margin-bottom: 1rem; }
+        .detail-list {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.65rem; list-style: none; margin-bottom: 1.25rem;
+        }
+        .detail-list li {
+            background: var(--bg-light); padding: 0.6rem 0.9rem; border-radius: 6px;
+            font-size: 0.9rem; font-weight: 600; color: var(--primary);
+        }
+
+        .btn-cta {
+            display: inline-block; background: var(--warm); color: var(--white);
+            padding: 0.75rem 1.4rem; border-radius: var(--btn-radius); text-decoration: none;
+            font-weight: 700; font-size: 0.92rem;
+        }
+        .btn-back {
+            display: inline-flex; align-items: center; gap: 0.4rem; color: var(--primary);
+            font-weight: 700; text-decoration: none; margin-bottom: 1.5rem; font-size: 0.95rem;
+        }
+
+        footer {
+            background: var(--primary); color: #cbd5e1; padding: 2rem 1rem; text-align: center; font-size: 0.85rem;
+        }
+
+        @media (max-width: 850px) {
+            .drivers-box { grid-template-columns: 1fr; padding: 1.5rem; }
+            .nav-links { display: none; }
+            .page-hero h1 { font-size: 1.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="logonew.png" alt="Logo Sprinter Transport" class="logo-img">
+                Sprinter<span>Transport</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html#oferta">Oferta</a></li>
+                <li><a href="o-nas-i-flota.html">O nas i Flota</a></li>
+                <li><a href="index.html#aktualnosci">Aktualności</a></li>
+                <li><a href="index.html#wycena">Sprawdź koszt</a></li>
+            </ul>
+            <a href="tel:+48503677164" class="btn-phone">📞 503&nbsp;677&nbsp;164</a>
+        </div>
+    </header>
+
+    <div class="page-hero">
+        <h1>Bezpieczeństwo, doświadczenie i komfort podróży</h1>
+        <p>Poznaj standardy pracy firmy Sprinter Transport oraz szczegółowy zakres naszych przewozów autokarowych na terenie Sosnowca, Śląska, Opolszczyzny i całej Polski.</p>
+    </div>
+
+    <div class="container">
+        <a href="index.html" class="btn-back">← Powrót na stronę główną</a>
+
+        <!-- Sekcja: Doświadczeni kierowcy i flota -->
+        <div class="drivers-box">
+            <div>
+                <h2>Doświadczeni kierowcy</h2>
+                <div class="drivers-subtitle">Posiadamy zaufane grono kierowców</div>
+                <p>Nasza kadra to kierowcy z wieloletnim doświadczeniem w krajowym przewozie osób, posiadający wszystkie wymagane uprawnienia oraz doskonałą znajomość polskich tras.</p>
+                <p>Oprócz wiedzy i opanowania za kierownicą, naszych kierowców wyróżnia wysoka kultura osobista, punktualność i życzliwe podejście do pasażerów. W firmie korzystamy wyłącznie ze sprawdzonych, regularnie serwisowanych autokarów wyposażonych w klimatyzację, ogrzewanie postojowe oraz wygodne fotele.</p>
+            </div>
+            <div>
+                <img src="autokary.jpg" alt="Flota autokarów Sprinter Transport" class="drivers-img">
+            </div>
+        </div>
+
+        <!-- Szczegóły: Wesela -->
+        <div id="wesela" class="detail-section">
+            <div class="detail-header">
+                <div class="detail-icon">💒</div>
+                <h3>Przewozy autokarowe na wesela i uroczystości</h3>
+            </div>
+            <p>Organizujesz wesele w Sosnowcu, Katowicach, Opolu lub okolicach i chcesz zapewnić gościom spokojny dojazd z kościoła lub urzędu na salę weselną? Podstawiamy czysty, elegancki autokar dokładnie o umówionej godzinie.</p>
+            <ul class="detail-list">
+                <li>✓ Punktualne podstawienie pod dom / kościół</li>
+                <li>✓ Klimatyzowane i zadbane wnętrze</li>
+                <li>✓ Elastyczne dopasowanie trasy do planu dnia</li>
+                <li>✓ Jasna cena ustalana z góry przed uroczystością</li>
+            </ul>
+            <a href="index.html#wycena" class="btn-cta">Zapytaj o wycenę na wesele →</a>
+        </div>
+
+        <!-- Szczegóły: Wycieczki i kluby sportowe -->
+        <div id="wycieczki" class="detail-section">
+            <div class="detail-header">
+                <div class="detail-icon">🗺️</div>
+                <h3>Wycieczki krajowe, biura podróży oraz kluby sportowe</h3>
+            </div>
+            <p>Obsługujemy wyjazdy jednodniowe oraz kilkudniowe wycieczki krajoznawcze po całej Polsce (m.in. góry, morze, Jura Krakowsko-Częstochowska, Trójmiasto, Mazury). Zapewniamy także regularny oraz okazjonalny transport zawodników i sztabów dla klubów i szkółek sportowych na mecze, turnieje i zgrupowania.</p>
+            <ul class="detail-list">
+                <li>✓ Pojemne luki bagażowe na sprzęt i walizki</li>
+                <li>✓ Współpraca z organizatorami i przewodnikami</li>
+                <li>✓ Bezpieczne przejazdy na zawody i obozy</li>
+                <li>✓ Pełna dokumentacja i ubezpieczenie przewozu</li>
+            </ul>
+            <a href="index.html#wycena" class="btn-cta">Wyceń trasę wycieczki lub wyjazdu klubu →</a>
+        </div>
+
+        <!-- Szczegóły: Firmy -->
+        <div id="firmy" class="detail-section">
+            <div class="detail-header">
+                <div class="detail-icon">💼</div>
+                <h3>Transport dla firm, konferencje i przewozy pracownicze</h3>
+            </div>
+            <p>Wspieramy przedsiębiorstwa ze Śląska, Zagłębia i Opolszczyzny w organizacji logistyki wydarzeń firmowych. Realizujemy dowóz pracowników na szkolenia, targi, eventy integracyjne, a także stałe przewozy pracownicze na podstawie faktury VAT.</p>
+            <ul class="detail-list">
+                <li>✓ Wystawiamy faktury VAT</li>
+                <li>✓ Stała współpraca lub pojedyncze zlecenia</li>
+                <li>✓ Reprezentacyjny wygląd autokarów</li>
+                <li>✓ Gwarancja punktualności na konferencje</li>
+            </ul>
+            <a href="index.html#wycena" class="btn-cta">Zamów ofertę dla firmy →</a>
+        </div>
+
+        <!-- Szczegóły: Pielgrzymki -->
+        <div id="pielgrzymki" class="detail-section">
+            <div class="detail-header">
+                <div class="detail-icon">⛪</div>
+                <h3>Pielgrzymki i wyjazdy grupowe</h3>
+            </div>
+            <p>Zapewniamy spokojną, komfortową podróż do sanktuariów w całej Polsce (m.in. Częstochowa, Łagiewniki, Licheń, Kalwaria Zebrzydowska, Góra Świętej Anny) oraz na wydarzenia kulturalne i koncerty.</p>
+            <ul class="detail-list">
+                <li>✓ Komfortowe fotele na długie trasy</li>
+                <li>✓ Nagłośnienie autokarowe dla pilota / przewodnika</li>
+                <li>✓ Regularne postoje dostosowane do grupy</li>
+                <li>✓ Pomoc kierowcy przy bagażach</li>
+            </ul>
+            <a href="index.html#wycena" class="btn-cta">Sprawdź dostępność terminu →</a>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Sprinter Transport. Wszelkie prawa zastrzeżone. | Tel: 503&nbsp;677&nbsp;164 | E-mail: maciej.czachura05@gmail.com
+    </footer>
+
+</body>
+</html>
