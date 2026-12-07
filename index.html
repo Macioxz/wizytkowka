@@ -3,16 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-    <title>Sprinter Transport – Przewozy Autokarowe | Wesela, Wycieczki, Firmy</title>
-    <meta name="description" content="Profesjonalne przewozy autokarowe na terenie kraju – Sprinter Transport. Bezpieczny transport na wesela, wycieczki krajowe, pielgrzymki oraz wyjazdy firmowe. Sprawdź koszt przejazdu!">
+    <title>Wynajem Autokarów Sosnowiec, Śląsk, Opole – Przewóz Osób | Sprinter Transport</title>
+    <meta name="description" content="Wynajem autokarów z kierowcą – Sosnowiec, Katowice, Zagłębie, cały Śląsk i Opole. Bezpieczne przewozy autokarowe na wesela, wycieczki krajowe, dla firm, klubów sportowych i pielgrzymek. Sprawdź koszt przejazdu!">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://sprintertransport.pl/">
-    
-    <link rel="icon" type="image/png" href="logonew2.png">
-    <link rel="apple-touch-icon" href="logonew2.png">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Sprinter Transport – Wynajem Autokarów | Sosnowiec, Śląsk, Opole">
+    <meta property="og:description" content="Komfortowe przewozy autokarowe ze Śląska i Opolszczyzny w dowolne miejsce w Polsce. Obsługa wesel, firm, klubów sportowych i wycieczek.">
+    <meta property="og:url" content="https://sprintertransport.pl/">
+    <meta property="og:image" content="https://sprintertransport.pl/autokary.jpg">
+
+    <!-- Ikony w zakładce przeglądarki -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Dane strukturalne Schema.org dla Google -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Sprinter Transport",
+      "url": "https://sprintertransport.pl/",
+      "telephone": "+48503677164",
+      "email": "maciej.czachura05@gmail.com",
+      "image": "https://sprintertransport.pl/autokary.jpg",
+      "logo": "https://sprintertransport.pl/favicon.png",
+      "description": "Profesjonalny wynajem autokarów z kierowcą i przewóz osób. Obsługujemy Sosnowiec, Katowice, Zagłębie, cały Śląsk, Opole oraz przejazdy krajowe dla firm, klubów sportowych, biur podróży, na wesela i pielgrzymki.",
+      "areaServed": [
+        { "@type": "City", "name": "Sosnowiec" },
+        { "@type": "City", "name": "Katowice" },
+        { "@type": "City", "name": "Dąbrowa Górnicza" },
+        { "@type": "City", "name": "Będzin" },
+        { "@type": "City", "name": "Opole" },
+        { "@type": "AdministrativeArea", "name": "Województwo śląskie" },
+        { "@type": "AdministrativeArea", "name": "Województwo opolskie" },
+        { "@type": "Country", "name": "Polska" }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/profile.php?id=100065191132883"
+      ]
+    }
+    </script>
+
     <style>
         :root {
             --primary: #0f2942;
@@ -24,7 +62,8 @@
             --text-dark: #1e293b;
             --text-muted: #64748b;
             --white: #ffffff;
-            --radius: 16px;
+            --radius: 12px;
+            --btn-radius: 8px;
         }
 
         * {
@@ -85,14 +124,13 @@
             line-height: 1;
         }
 
-       
         .logo-img {
-    height: 1.85em;
-    width: 1.85em;
-    object-fit: contain;
-    border-radius: 50%;
-    flex-shrink: 0;
-}
+            height: 1.85em;
+            width: 1.85em;
+            object-fit: contain;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
 
         .logo span {
             color: var(--accent);
@@ -100,7 +138,7 @@
 
         .nav-links {
             display: flex;
-            gap: 1.75rem;
+            gap: 1.6rem;
             list-style: none;
         }
 
@@ -119,8 +157,8 @@
         .btn-phone {
             background-color: var(--primary);
             color: var(--white);
-            padding: 0.6rem 1.1rem;
-            border-radius: 50px;
+            padding: 0.6rem 1.05rem;
+            border-radius: var(--btn-radius);
             text-decoration: none;
             font-weight: 700;
             font-size: 0.9rem;
@@ -136,7 +174,7 @@
             background-color: var(--primary-light);
         }
 
-        
+        /* Hero Section */
         .hero {
             background: linear-gradient(135deg, #0f2942 0%, #164268 60%, #008c7d 100%);
             color: var(--white);
@@ -155,10 +193,10 @@
 
         .badge {
             display: inline-block;
-            background: rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.14);
             color: #7ef9e8;
-            padding: 0.4rem 0.9rem;
-            border-radius: 50px;
+            padding: 0.35rem 0.85rem;
+            border-radius: 6px;
             font-size: 0.8rem;
             font-weight: 700;
             margin-bottom: 1rem;
@@ -188,28 +226,28 @@
         .btn-primary {
             background-color: var(--warm);
             color: var(--white);
-            padding: 0.95rem 1.75rem;
-            border-radius: 50px;
+            padding: 0.9rem 1.65rem;
+            border-radius: var(--btn-radius);
             text-decoration: none;
             font-weight: 700;
             font-size: 0.95rem;
             text-align: center;
             white-space: nowrap;
             transition: transform 0.2s, box-shadow 0.2s;
-            box-shadow: 0 10px 20px rgba(255, 107, 74, 0.3);
+            box-shadow: 0 10px 20px rgba(255, 107, 74, 0.28);
         }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 14px 24px rgba(255, 107, 74, 0.4);
+            box-shadow: 0 14px 24px rgba(255, 107, 74, 0.38);
         }
 
         .btn-secondary {
             background-color: rgba(255, 255, 255, 0.12);
             color: var(--white);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            padding: 0.95rem 1.5rem;
-            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 0.9rem 1.45rem;
+            border-radius: var(--btn-radius);
             text-decoration: none;
             font-weight: 700;
             font-size: 0.95rem;
@@ -219,7 +257,7 @@
         }
 
         .btn-secondary:hover {
-            background-color: rgba(255, 255, 255, 0.2);
+            background-color: rgba(255, 255, 255, 0.22);
         }
 
         .hero-image {
@@ -231,7 +269,7 @@
             display: block;
         }
 
-        
+        /* Sekcje ogólne */
         section {
             padding: 4rem 1rem;
             width: 100%;
@@ -245,7 +283,7 @@
 
         .section-header {
             text-align: center;
-            max-width: 680px;
+            max-width: 720px;
             margin: 0 auto 2.75rem;
         }
 
@@ -265,7 +303,7 @@
             background-color: var(--bg-light);
         }
 
-        
+        /* Oferta */
         .offer-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -277,6 +315,9 @@
             padding: 1.75rem;
             border-radius: var(--radius);
             border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
             transition: transform 0.2s, box-shadow 0.2s;
         }
 
@@ -286,15 +327,15 @@
         }
 
         .offer-icon {
-            width: 48px;
-            height: 48px;
+            width: 46px;
+            height: 46px;
             background: #e0f7f4;
             color: var(--accent);
-            border-radius: 12px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             margin-bottom: 1rem;
         }
 
@@ -307,6 +348,51 @@
         .offer-card p {
             color: var(--text-muted);
             font-size: 0.93rem;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Mały, poważny prostokątny guzik "Dowiedz się więcej" */
+        .btn-more {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            align-self: flex-start;
+            gap: 0.35rem;
+            padding: 0.45rem 0.85rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--primary);
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-more:hover {
+            background-color: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .btn-more-light {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.55rem 1.1rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--white);
+            background-color: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .btn-more-light:hover {
+            background-color: rgba(255, 255, 255, 0.25);
         }
 
         /* Jak działamy */
@@ -327,12 +413,12 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 36px;
-            height: 36px;
+            width: 34px;
+            height: 34px;
             background: var(--accent);
             color: var(--white);
             font-weight: 800;
-            border-radius: 50%;
+            border-radius: 6px;
             margin-bottom: 0.85rem;
         }
 
@@ -354,7 +440,7 @@
             border-radius: var(--radius);
             padding: 2.5rem;
             display: grid;
-            grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+            grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
             gap: 2rem;
             align-items: center;
         }
@@ -379,13 +465,13 @@
 
         .highlight-item {
             background: rgba(255, 255, 255, 0.12);
-            padding: 0.6rem 1rem;
-            border-radius: 10px;
+            padding: 0.55rem 0.95rem;
+            border-radius: 6px;
             font-weight: 600;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
         }
 
-        /* Sekcja Aktualności z Facebooka – dopasowana do 80% wysokości ekranu */
+        /* Sekcja Aktualności z Facebooka – 80% wysokości ekranu */
         #aktualnosci {
             min-height: 80vh;
             max-height: 80vh;
@@ -431,7 +517,7 @@
             flex: 1;
             min-height: 220px;
             overflow: hidden;
-            border-radius: 10px;
+            border-radius: 8px;
             background: #f8fafc;
             display: flex;
             align-items: center;
@@ -481,7 +567,7 @@
             gap: 0.85rem;
             padding: 0.9rem;
             background: var(--bg-light);
-            border-radius: 12px;
+            border-radius: 8px;
             min-width: 0;
         }
 
@@ -533,9 +619,9 @@
         input, select, textarea {
             width: 100%;
             max-width: 100%;
-            padding: 0.8rem 0.95rem;
+            padding: 0.78rem 0.9rem;
             border: 1px solid #cbd5e1;
-            border-radius: 10px;
+            border-radius: 8px;
             font-family: inherit;
             font-size: 1rem;
             background-color: var(--white);
@@ -547,13 +633,44 @@
             border-color: var(--accent);
         }
 
+        /* Klauzula RODO */
+        .rodo-box {
+            grid-column: 1 / -1;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 0.85rem;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .rodo-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.55rem;
+            margin-bottom: 0.55rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        .rodo-check input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            margin-top: 2px;
+            flex-shrink: 0;
+            accent-color: var(--accent);
+        }
+
         .btn-submit {
             grid-column: 1 / -1;
             background-color: var(--accent);
             color: var(--white);
             border: none;
-            padding: 1rem;
-            border-radius: 10px;
+            padding: 0.95rem;
+            border-radius: var(--btn-radius);
             font-size: 1rem;
             font-weight: 700;
             cursor: pointer;
@@ -571,8 +688,8 @@
 
         .form-status {
             grid-column: 1 / -1;
-            padding: 1rem;
-            border-radius: 10px;
+            padding: 0.95rem;
+            border-radius: 8px;
             font-weight: 600;
             font-size: 0.95rem;
             display: none;
@@ -625,8 +742,8 @@
             gap: 0.6rem;
             background: #1877f2;
             color: var(--white);
-            padding: 0.7rem 1.25rem;
-            border-radius: 50px;
+            padding: 0.65rem 1.15rem;
+            border-radius: var(--btn-radius);
             text-decoration: none;
             font-weight: 700;
             font-size: 0.9rem;
@@ -722,13 +839,13 @@
     <!-- Nawigacja -->
     <header>
         <div class="nav-container">
-            <a href="#" class="logo">
-    <img src="logonew.png" alt="Logo Sprinter Transport" class="logo-img">
-    Sprinter<span>Transport</span>
-</a>
+            <a href="index.html" class="logo">
+                <img src="logonew.png" alt="Logo Sprinter Transport" class="logo-img">
+                Sprinter<span>Transport</span>
+            </a>
             <ul class="nav-links">
                 <li><a href="#oferta">Oferta</a></li>
-                <li><a href="#wspolpraca">Jak zamówić</a></li>
+                <li><a href="o-nas-i-flota.html">O nas i Flota</a></li>
                 <li><a href="#aktualnosci">Aktualności</a></li>
                 <li><a href="#wycena">Sprawdź koszt</a></li>
             </ul>
@@ -742,16 +859,16 @@
     <section class="hero">
         <div class="hero-container">
             <div>
-                <span class="badge">PRZEWOZY AUTOKAROWE W KRAJU</span>
+                <span class="badge">PRZEWOZY AUTOKAROWE • SOSNOWIEC, ŚLĄSK, OPOLE</span>
                 <h1>Podróżuj wygodnie i zawsze na czas.</h1>
-                <p>Zapewniamy profesjonalny transport autokarowy dla grup zorganizowanych, firm oraz gości weselnych. Punktualność, zadbane autokary i szybka wycena bez zbędnych formalności.</p>
+                <p>Zapewniamy profesjonalny wynajem autokarów z kierowcą dla firm, klubów sportowych, organizatorów wycieczek oraz gości weselnych. Punktualność, sprawdzona flota i szybka wycena bez zbędnych formalności.</p>
                 <div class="hero-buttons">
                     <a href="#wycena" class="btn-primary">Sprawdź koszt przejazdu</a>
                     <a href="tel:+48503677164" class="btn-secondary smart-call">Zadzwoń: 503&nbsp;677&nbsp;164</a>
                 </div>
             </div>
             <div>
-                <img src="autokary.jpg" alt="Autokary Sprinter Transport" class="hero-image">
+                <img src="autokary.jpg" alt="Autokary Sprinter Transport – wynajem autokarów Sosnowiec i Śląsk" class="hero-image">
             </div>
         </div>
     </section>
@@ -761,29 +878,41 @@
         <div class="container">
             <div class="section-header">
                 <h2>Czym się zajmujemy?</h2>
-                <p>Realizujemy przewozy krajowe dopasowane do potrzeb Twojej grupy. Stawiamy na komfortową jazdę, bezpieczeństwo i doświadczonych kierowców.</p>
+                <p>Realizujemy bezpieczny wynajem autokarów na terenie województwa śląskiego (Sosnowiec, Katowice, Zagłębie), opolskiego (Opole i okolice) oraz trasy w dowolny zakątek kraju.</p>
             </div>
 
             <div class="offer-grid">
                 <div class="offer-card">
-                    <div class="offer-icon">💒</div>
-                    <h3>Przejazdy na wesela</h3>
-                    <p>Sprawny i bezpieczny dowóz gości na uroczystość zaślubin oraz na salę weselną, aby każdy dotarł na czas.</p>
+                    <div>
+                        <div class="offer-icon">💒</div>
+                        <h3>Przejazdy na wesela</h3>
+                        <p>Sprawny i punktualny dowóz gości na uroczystość zaślubin oraz na salę weselną, aby każdy dotarł bezpiecznie i na czas.</p>
+                    </div>
+                    <a href="o-nas-i-flota.html#wesela" class="btn-more">Dowiedz się więcej →</a>
                 </div>
                 <div class="offer-card">
-                    <div class="offer-icon">🗺️</div>
-                    <h3>Wycieczki krajowe</h3>
-                    <p>Jednodniowe i kilkudniowe wyjazdy turystyczne po najciekawszych zakątkach Polski dla grup i stowarzyszeń.</p>
+                    <div>
+                        <div class="offer-icon">🗺️</div>
+                        <h3>Wycieczki krajowe i kluby</h3>
+                        <p>Jednodniowe i kilkudniowe wyjazdy turystyczne po Polsce dla grup zorganizowanych, biur podróży oraz klubów i szkółek sportowych.</p>
+                    </div>
+                    <a href="o-nas-i-flota.html#wycieczki" class="btn-more">Dowiedz się więcej →</a>
                 </div>
                 <div class="offer-card">
-                    <div class="offer-icon">💼</div>
-                    <h3>Wyjazdy firmowe i szkolenia</h3>
-                    <p>Transport pracowników na konferencje, integracje, targi branżowe oraz codzienne przewozy pracownicze.</p>
+                    <div>
+                        <div class="offer-icon">💼</div>
+                        <h3>Wyjazdy firmowe i szkolenia</h3>
+                        <p>Transport pracowników na konferencje, integracje, targi branżowe oraz dedykowane przewozy pracownicze na terenie Śląska.</p>
+                    </div>
+                    <a href="o-nas-i-flota.html#firmy" class="btn-more">Dowiedz się więcej →</a>
                 </div>
                 <div class="offer-card">
-                    <div class="offer-icon">⛪</div>
-                    <h3>Pielgrzymki i wydarzenia</h3>
-                    <p>Przejazdy na uroczystości religijne, koncerty, zawody sportowe oraz inne wydarzenia okolicznościowe.</p>
+                    <div>
+                        <div class="offer-icon">⛪</div>
+                        <h3>Pielgrzymki i wydarzenia</h3>
+                        <p>Komfortowe przejazdy na uroczystości religijne, koncerty, zawody sportowe oraz inne wydarzenia okolicznościowe w kraju.</p>
+                    </div>
+                    <a href="o-nas-i-flota.html#pielgrzymki" class="btn-more">Dowiedz się więcej →</a>
                 </div>
             </div>
         </div>
@@ -817,16 +946,17 @@
 
             <div id="flota" class="fleet-banner">
                 <div>
-                    <h2>Dwa zadbane autokary do Twojej dyspozycji</h2>
-                    <p>Dysponujemy dwoma nowoczesnymi autokarami regularnie serwisowanymi i przygotowanymi do każdej trasy. Dbamy o czystość wnętrza, sprawną klimatyzację oraz pełen komfort pasażerów od pierwszego do ostatniego kilometra.</p>
+                    <h2>Dwa zadbane autokary i doświadczeni kierowcy</h2>
+                    <p>Dysponujemy dwoma nowoczesnymi autokarami regularnie serwisowanymi i przygotowanymi do każdej trasy. Za kierownicą zasiadają wyłącznie sprawdzeni kierowcy z wieloletnim stażem i wysoką kulturą osobistą.</p>
                     <div class="fleet-highlights">
                         <div class="highlight-item">✓ Klimatyzacja i ogrzewanie</div>
-                        <div class="highlight-item">✓ Wygodne fotele</div>
+                        <div class="highlight-item">✓ Wygodne, rozkładane fotele</div>
                         <div class="highlight-item">✓ Doświadczeni kierowcy</div>
                     </div>
                 </div>
-                <div style="text-align: center;">
-                    <a href="#wycena" class="btn-primary" style="display: inline-block; width: 100%; max-width: 300px;">Zapytaj o dostępność</a>
+                <div style="display: flex; flex-direction: column; gap: 0.75rem; align-items: center;">
+                    <a href="#wycena" class="btn-primary" style="width: 100%; max-width: 280px;">Zapytaj o dostępność</a>
+                    <a href="o-nas-i-flota.html" class="btn-more-light" style="width: 100%; max-width: 280px;">Poznaj naszych kierowców i flotę →</a>
                 </div>
             </div>
         </div>
@@ -841,7 +971,6 @@
             </div>
 
             <div class="fb-feed-box">
-                
                 <div class="fb-iframe-wrapper" id="fb-container" data-fb-url="https://www.facebook.com/profile.php?id=100065191132883">
                     <div style="text-align: center; padding: 1.5rem; color: var(--text-muted);">
                         <p style="font-weight: 700; color: var(--primary); margin-bottom: 0.4rem;">Śledź nasze trasy na bieżąco!</p>
@@ -849,7 +978,7 @@
                     </div>
                 </div>
                 <div style="margin-top: 0.85rem; text-align: center; flex-shrink: 0;">
-                    <a href="https://www.facebook.com/TWOJA_NAZWA" target="_blank" rel="noopener" class="fb-link">
+                    <a href="https://www.facebook.com/profile.php?id=100065191132883" target="_blank" rel="noopener" class="fb-link">
                         Zobacz pełny profil na Facebooku →
                     </a>
                 </div>
@@ -918,12 +1047,12 @@
 
                     <div class="form-group">
                         <label for="route-from">Miejsce wyjazdu *</label>
-                        <input type="text" id="route-from" name="Miejsce wyjazdu" required placeholder="np. Katowice">
+                        <input type="text" id="route-from" name="Miejsce wyjazdu" required placeholder="np. Sosnowiec">
                     </div>
 
                     <div class="form-group">
                         <label for="route-to">Miejsce docelowe *</label>
-                        <input type="text" id="route-to" name="Miejsce docelowe" required placeholder="np. Zakopane">
+                        <input type="text" id="route-to" name="Miejsce docelowe" required placeholder="np. Opole / Zakopane">
                     </div>
 
                     <div class="form-group">
@@ -935,7 +1064,7 @@
                         <label for="trip-type">Rodzaj przejazdu</label>
                         <select id="trip-type" name="Rodzaj przejazdu">
                             <option value="Dowóz na wesele">Dowóz na wesele</option>
-                            <option value="Wycieczka krajowa">Wycieczka krajowa</option>
+                            <option value="Wycieczka krajowa / Klub sportowy">Wycieczka krajowa / Klub sportowy</option>
                             <option value="Wyjazd firmowy / pracowniczy">Wyjazd firmowy / pracowniczy</option>
                             <option value="Pielgrzymka / wydarzenie">Pielgrzymka / wydarzenie</option>
                             <option value="Inny przejazd krajowy">Inny przejazd krajowy</option>
@@ -945,6 +1074,17 @@
                     <div class="form-group full">
                         <label for="details">Dodatkowe informacje (godziny, powrót itp.)</label>
                         <textarea id="details" name="Dodatkowe informacje" rows="3" placeholder="Opisz krótko plan przejazdu..."></textarea>
+                    </div>
+
+                    <!-- Klauzula informacyjna RODO (UE 2016/679) -->
+                    <div class="rodo-box">
+                        <label class="rodo-check" for="rodo-consent">
+                            <input type="checkbox" id="rodo-consent" name="Zgoda RODO" value="Zaakceptowano" required>
+                            <span>Zapoznałem(-am) się z poniższą informacją o przetwarzaniu danych osobowych i wyrażam zgodę na kontakt w celu przygotowania wyceny przejazdu. *</span>
+                        </label>
+                        <p>
+                            <strong>Klauzula informacyjna RODO:</strong> Zgodnie z art. 13 ust. 1 i 2 Rozporządzenia Parlamentu Europejskiego i Rady (UE) 2016/679 (RODO), administratorem Twoich danych osobowych podanych w formularzu jest firma <strong>Sprinter Transport</strong> (kontakt: maciej.czachura05@gmail.com, tel. 503 677 164). Dane przetwarzane są wyłącznie w celu udzielenia odpowiedzi na zapytanie oraz przygotowania kalkulacji usługi transportowej (art. 6 ust. 1 lit. b i f RODO). Podanie danych jest dobrowolne, lecz niezbędne do obsługi zapytania. Przysługuje Ci prawo dostępu do swoich danych, ich sprostowania, usunięcia lub ograniczenia przetwarzania.
+                        </p>
                     </div>
 
                     <button type="submit" id="submit-btn" class="btn-submit">Wyślij zapytanie o wycenę</button>
@@ -959,10 +1099,10 @@
         <div class="footer-container">
             <div class="footer-brand">
                 <h3>Sprinter Transport</h3>
-                <p>Profesjonalne przewozy autokarowe na terenie kraju.</p>
+                <p>Profesjonalny wynajem autokarów i przewóz osób – Sosnowiec, Śląsk, Opole i cała Polska.</p>
             </div>
             <div>
-                <a href="https://www.facebook.com/profile.php?id=100065191132883&locale=pl_PL" target="_blank" rel="noopener" class="fb-link">
+                <a href="https://www.facebook.com/profile.php?id=100065191132883" target="_blank" rel="noopener" class="fb-link">
                     <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
                     Odwiedź nasz profil na Facebooku
                 </a>
@@ -1030,11 +1170,12 @@
                 submitBtn.textContent = 'Wyślij zapytanie o wycenę';
             });
         });
-        // Automatyczne ładowanie wtyczki FB tylko wtedy, gdy podano prawdziwy link do Fanpage'a
+
+        // Ładowanie wtyczki Facebooka
         const fbContainer = document.getElementById('fb-container');
         if (fbContainer) {
             const fbUrl = fbContainer.getAttribute('data-fb-url');
-            if (fbUrl && !fbUrl.includes('https://www.facebook.com/profile.php?id=100065191132883')) {
+            if (fbUrl && !fbUrl.includes('TWOJA_NAZWA')) {
                 const encodedUrl = encodeURIComponent(fbUrl);
                 const boxHeight = Math.max(240, fbContainer.clientHeight);
                 fbContainer.innerHTML = `<iframe src="https://www.facebook.com/plugins/page.php?href=${encodedUrl}&tabs=timeline&width=500&height=${boxHeight}&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false" width="500" height="${boxHeight}" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>`;
